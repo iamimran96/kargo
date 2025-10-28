@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: nginx-dev
+  namespace: argocd
+  annotations:
+    kargo.akuity.io/authorized-stage: "kargo-demo:dev"
+    argocd.argoproj.io/sync-wave: "10"
+spec:
+  destination:
+    name: demo1
+    namespace: nginx-dev
+  source:
+    repoURL: https://github.com/iamimran96/kargo.git
+    targetRevision: main
+    path: apps/dev/nginx
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    syncOptions: [CreateNamespace=true]

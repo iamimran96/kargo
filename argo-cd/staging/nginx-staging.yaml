@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: nginx-staging
+  namespace: argocd
+  annotations:
+    kargo.akuity.io/authorized-stage: "kargo-demo:staging"
+    argocd.argoproj.io/sync-wave: "10"
+spec:
+  destination:
+    name: demo1
+    namespace: nginx-staging
+  source:
+    repoURL: https://github.com/iamimran96/kargo.git
+    targetRevision: main
+    path: apps/staging/nginx
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    syncOptions: [CreateNamespace=true]

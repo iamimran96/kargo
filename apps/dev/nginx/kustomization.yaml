@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: nginx-dev
+namePrefix: dev-
+commonLabels:
+  env: dev
+
+resources:
+  - ../../base/nginx
+
+images:
+  - name: docker.io/library/nginx
+    newName: docker.io/library/nginx
+    newTag: "1.27.2"   # bump to roll dev
+
+patchesStrategicMerge:
+  - patch.yaml
