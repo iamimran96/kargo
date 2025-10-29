@@ -7,6 +7,7 @@ metadata:
     kargo.akuity.io/authorized-stage: "kargo-demo:prod"
     argocd.argoproj.io/sync-wave: "10"
 spec:
+  project: default
   destination:
     name: demo1
     namespace: nginx-prod
