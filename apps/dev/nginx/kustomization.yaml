@@ -12,7 +12,7 @@ resources:
 images:
   - name: docker.io/library/nginx
     newName: docker.io/library/nginx
-    newTag: "1.27.2"   # bump to roll dev
+    newTag: "1.28.0"   # bump to roll dev
 
 patchesStrategicMerge:
   - patch.yaml

@@ -1,0 +1,16 @@
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Warehouse
+metadata:
+  name: nginx-warehouse
+  namespace: kargo-demo
+spec:
+  subscriptions:
+    # Watch Git changes to Kustomize overlays (source of truth)
+    - git:
+        repoURL: https://github.com/iamimran96/kargo.git
+        branch: main
+        commitSelectionStrategy: NewestFromBranch
+        includePaths:
+          - apps/dev/nginx/**
+          - apps/staging/nginx/**
+          - apps/prod/nginx/**
